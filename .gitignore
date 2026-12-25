@@ -12,7 +12,12 @@
 /.phpunit.cache
 /.vscode
 /.zed
+/.archify
 /auth.json
+/docs/architecture.finalize.json
+/docs/architecture.finalize-summary.json
+/docs/architecture.browser-check.json
+/docs/architecture.delivery.json
 /node_modules
 /public/build
 /public/fonts-manifest.dev.json

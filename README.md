@@ -1,5 +1,9 @@
 # LogiTrans — Company Profile & Shipment Tracking
 
+[![CI](https://github.com/rasya-Hmmz/website-logistik/actions/workflows/ci.yml/badge.svg)](https://github.com/rasya-Hmmz/website-logistik/actions/workflows/ci.yml)
+[![PHP 8.4](https://img.shields.io/badge/PHP-8.4-777bb4)](composer.json)
+[![Laravel 13](https://img.shields.io/badge/Laravel-13-ff2d20)](composer.json)
+
 Website company profile perusahaan logistik dengan fitur **Cek Resi** berbasis database. Dibangun sebagai demo project portfolio menggunakan **Laravel 13**, **Blade**, dan **Tailwind CSS v4**.
 
 ![Homepage LogiTrans](docs/screenshots/home.png)
@@ -87,6 +91,22 @@ resources/views/
 
 routes/web.php                 # routes halaman, tracking, contact, sitemap
 ```
+
+## Arsitektur
+
+Alur singkat: pengunjung → web server (Nginx + PHP-FPM, `artisan serve` di lokal) → `routes/web.php` → Blade statis untuk 4 halaman profil, `TrackingController` (baca `shipments` + timeline event), dan `ContactController` (validasi → `contact_messages`, di-throttle 5/menit). Semua data ada di satu file SQLite; CSS/JS dibangun Vite ke `public/build`.
+
+[![Diagram arsitektur LogiTrans](docs/architecture.svg)](docs/architecture.html)
+
+Versi interaktif (zoom, panel detail per komponen, ekspor PNG/SVG): buka [`docs/architecture.html`](docs/architecture.html) di browser.
+
+## Deploy
+
+Panduan lengkap beserta checklist pasca-deploy: [`DEPLOY.md`](DEPLOY.md). Ringkasnya:
+
+- **VPS** — Nginx + PHP-FPM, document root ke `public/`, `php artisan migrate --force --seed`, `npm run build`, `storage/` writable.
+- **Docker** — `docker build -t logitrans .` lalu `docker run -p 8000:8000 -e APP_KEY=... logitrans` (SQLite perlu volume kalau mau data persist).
+- **Shared hosting** — upload project di luar `public_html`, arahkan document root ke `public/`.
 
 ## Catatan
 
