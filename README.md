@@ -15,7 +15,7 @@ Website company profile perusahaan logistik dengan fitur **Cek Resi** berbasis d
 - **Form Kontak** — validasi server-side, tersimpan ke database (`contact_messages`), dan dibatasi rate limit 5 request/menit.
 - **SEO Basic** — meta description, Open Graph image, `sitemap.xml`, `robots.txt`, favicon, apple-touch-icon.
 - **Custom 404 Page** dan navigasi mobile responsif.
-- **Feature Tests** — 12 test PHPUnit (36 assertion) mencakup halaman, tracking, form kontak, sitemap, dan 404.
+- **Tests** — 14 test PHPUnit (42 assertion): halaman, tracking, form kontak, sitemap, 404, plus unit test label status pengiriman.
 
 ## Tech Stack
 
